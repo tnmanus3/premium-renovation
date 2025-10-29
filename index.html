@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>プレミアムリフォーム - あなたの理想の住まいを実現</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* ナビゲーションバー */
+        nav {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #3498db;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo:before {
+            content: "🏠";
+            font-size: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        .nav-links li {
+            margin: 0;
+        }
+
+        .nav-links a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 20px 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: #3498db;
+            border-bottom-color: #2ecc71;
+        }
+
+        /* ページコンテナ */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ホームページ */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+            margin-top: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* コンテンツセクション */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #2c3e50;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 2px;
+        }
+
+        /* サービスグリッド */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* ポートフォリオセクション */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-text {
+            color: white;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* お客様の声セクション */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+
+        .testimonial-stars {
+            color: #f39c12;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            color: #555;
+            margin-bottom: 15px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .testimonial-image {
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        /* 会社情報セクション */
+        .company-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .company-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .company-text h3 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .company-text p {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .info-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .info-list li {
+            padding: 10px 0;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-list li:before {
+            content: "✓ ";
+            color: #2ecc71;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* 地図コンテナ */
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* フッター */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            margin-bottom: 20px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 10px;
+            color: #3498db;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #3498db;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 20px;
+            margin-top: 20px;
+            color: #95a5a6;
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .nav-links a {
+                padding: 15px 20px;
+                border-bottom: none;
+                border-left: 3px solid transparent;
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                border-left-color: #2ecc71;
+                background-color: #34495e;
+            }
+
+            .company-info {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+                min-height: 400px;
+            }
+        }
+
+        /* 特別なアニメーション */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-in;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* 高品質なボタンスタイル */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.4);
+        }
+
+        /* 統計情報 */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* 画像スタイル */
+        .full-width-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- ナビゲーションバー -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">プレミアムリフォーム</a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')" class="nav-link active">ホーム</a></li>
+                <li><a href="#" onclick="showPage('service')" class="nav-link">サービス</a></li>
+                <li><a href="#" onclick="showPage('portfolio')" class="nav-link">実績</a></li>
+                <li><a href="#" onclick="showPage('voice')" class="nav-link">お客様の声</a></li>
+                <li><a href="#" onclick="showPage('company')" class="nav-link">会社概要</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ページ1: ホーム -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>あなたの理想の住まいを実現</h1>
+            <p>30年以上の実績と信頼で、最高品質のリフォームをお届けします</p>
+            <a href="#" onclick="showPage('service')" class="cta-button">サービスを見る</a>
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166052549/UWsHXmnfEBLYlHQq.png" alt="リフォーム完成例" class="hero-image">
+        </div>
+
+        <div class="container">
+            <h2 class="section-title">プレミアムリフォームが選ばれる理由</h2>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">施工実績</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">お客様満足度</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">30年</div>
+                    <div class="stat-label">業界経験</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">24時間</div>
+                    <div class="stat-label">サポート対応</div>
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3>高品質施工</h3>
+                    <p>最新の技術と経験豊富な職人による、最高品質のリフォーム工事</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💰</div>
+                    <h3>適正価格</h3>
+                    <p>透明性のある価格設定で、安心してご依頼いただけます</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⏰</div>
+                    <h3>工期厳守</h3>
+                    <p>計画的なスケジュール管理で、約束の期日に完成させます</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3>保証充実</h3>
+                    <p>10年保証で、施工後も安心してお過ごしいただけます</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👥</div>
+                    <h3>丁寧なコンサルティング</h3>
+                    <p>お客様のご要望を丁寧にお聞きして、最適なプランをご提案</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌍</div>
+                    <h3>環境配慮</h3>
+                    <p>エコフレンドリーな材料と工法で、持続可能な住まいを実現</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ページ2: サービス -->
+    <div id="service" class="page">
+        <div class="container">
+            <h2 class="section-title">私たちのサービス</h2>
+            
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166052549/TzYOHWsHPVkVCwVZ.png" alt="サービス説明" class="full-width-image">
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>全面リフォーム</h3>
+                    <p>家全体を新しくリデザイン。最新の設備と快適な空間を実現します。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🍳</div>
+                    <h3>キッチンリフォーム</h3>
+                    <p>機能的で美しいキッチンへ。調理効率と使いやすさを追求します。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛁</div>
+                    <h3>バスルームリフォーム</h3>
+                    <p>快適で清潔なバスルーム。最新の設備で毎日のリラックスを実現。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛏️</div>
+                    <h3>寝室リフォーム</h3>
+                    <p>快適な睡眠環境を創造。落ち着きと機能性を兼ね備えた空間に。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🪟</div>
+                    <h3>窓・断熱リフォーム</h3>
+                    <p>エネルギー効率を向上。快適で省エネな住環境を実現します。</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>内装リフォーム</h3>
+                    <p>壁紙、床、照明など。トータルコーディネートで理想の空間に。</p>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 40px; border-radius: 10px; margin-top: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">サービスの流れ</h3>
+                <ol style="color: #555; line-height: 2; margin-left: 20px;">
+                    <li><strong>無料相談・現地調査</strong> - お客様のご要望をお聞きし、現地を確認します</li>
+                    <li><strong>プラン・お見積もり</strong> - 詳細なプランと透明性のあるお見積もりをご提案</li>
+                    <li><strong>ご契約</strong> - ご納得いただいた上で、正式なご契約となります</li>
+                    <li><strong>工事実施</strong> - 経験豊富な職人による高品質な施工を実施</li>
+                    <li><strong>完成・お引き渡し</strong> - 最終確認後、ご満足いただいた上でお引き渡し</li>
+                    <li><strong>アフターサポート</strong> - 施工後も10年間の保証とサポートを提供</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- ページ3: 実績 -->
+    <div id="portfolio" class="page">
+        <div class="container">
+            <h2 class="section-title">施工実績</h2>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166052549/XDtdEawmJfJgBgiv.png" alt="キッチンリフォーム">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-text">キッチンリフォーム<br>完成度100%</div>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166052549/UWsHXmnfEBLYlHQq.png" alt="リビングリフォーム">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-text">リビングリフォーム<br>完成度100%</div>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166052549/TzYOHWsHPVkVCwVZ.png" alt="全面リフォーム">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-text">全面リフォーム<br>完成度100%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 40px; border-radius: 10px; margin-top: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">実績の特徴</h3>
+                <ul class="info-list" style="border: none;">
+                    <li style="border: none;">1000件以上の施工実績で、あらゆるニーズに対応可能</li>
+                    <li style="border: none;">お客様満足度98%の高い評価を獲得</li>
+                    <li style="border: none;">小規模なリフォームから大規模な全面改築まで対応</li>
+                    <li style="border: none;">最新の技術と伝統的な職人技を融合させた施工</li>
+                    <li style="border: none;">環境に配慮した材料と工法を採用</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ページ4: お客様の声 -->
+    <div id="voice" class="page">
+        <div class="container">
+            <h2 class="section-title">お客様の声</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166052549/QjMrUtKfpPGtFvAW.png" alt="田中夫妻" class="testimonial-image">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <div class="testimonial-text">「プレミアムリフォームさんにお願いして本当に良かった。職人さんの丁寧な仕事ぶりと、スタッフの親切な対応に感動しました。新しいキッチンで毎日の料理がもっと楽しくなりました！」</div>
+                    <div class="testimonial-author">田中夫妻 (東京都)</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166052549/QcpEXDotpptsUPMZ.png" alt="佐藤様" class="testimonial-image">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <div class="testimonial-text">「見積もりから完成まで、すべてが透明性を持って進められました。工期も予定通りで、品質も素晴らしい。10年保証も安心です。本当にありがとうございました。」</div>
+                    <div class="testimonial-author">佐藤様 (神奈川県)</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166052549/pqbOtPhmlhVYhKsZ.png" alt="鈴木様" class="testimonial-image">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <div class="testimonial-text">「全面リフォームで新しい家になったみたい。最新の設備で快適さが全然違います。スタッフの皆さんのコンサルティングが丁寧で、理想以上の仕上がりになりました。」</div>
+                    <div class="testimonial-author">鈴木様 (埼玉県)</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166052549/uyyLixrNXutdLEwk.png" alt="山田様" class="testimonial-image">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <div class="testimonial-text">「バスルームのリフォームをお願いしました。毎日のお風呂がこんなに快適になるなんて。職人さんの技術と心配りに感謝しています。」</div>
+                    <div class="testimonial-author">山田様 (千葉県)</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166052549/fdnJNVGbCWmnhWSc.png" alt="伊藤様" class="testimonial-image">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <div class="testimonial-text">「窓と断熱のリフォームで、冬の暖かさが全然違う。エネルギー効率も上がって、光熱費も削減できました。環境にも優しい選択ができて満足です。」</div>
+                    <div class="testimonial-author">伊藤様 (東京都)</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166052549/yeKPYAjXghlgUnDL.png" alt="渡辺様" class="testimonial-image">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <div class="testimonial-text">「内装リフォームで部屋の雰囲気が一変しました。壁紙、床、照明のコーディネートが完璧。毎日家にいるのが楽しくなりました。」</div>
+                    <div class="testimonial-author">渡辺様 (横浜市)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ページ5: 会社概要 -->
+    <div id="company" class="page">
+        <div class="container">
+            <h2 class="section-title">会社概要</h2>
+            
+            <div class="company-info">
+                <div>
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663166052549/gPpXfnsaxbuDBMfX.png" alt="会社ビル" class="company-image">
+                </div>
+                <div class="company-text">
+                    <h3>プレミアムリフォーム株式会社について</h3>
+                    <p>プレミアムリフォーム株式会社は、30年以上にわたってお客様の「理想の住まい」を実現してきた、信頼と実績のリフォーム会社です。</p>
+                    <p>私たちは、単に工事を行うのではなく、お客様のライフスタイルや夢を理解し、それを形にすることを大切にしています。最新の技術と経験豊富な職人による高品質な施工、透明性のある価格設定、充実したアフターサポートで、多くのお客様からご信頼いただいています。</p>
+                    
+                    <h3 style="margin-top: 30px;">会社情報</h3>
+                    <ul class="info-list">
+                        <li><strong>会社名：</strong> プレミアムリフォーム株式会社</li>
+                        <li><strong>設立：</strong> 1994年</li>
+                        <li><strong>従業員数：</strong> 150名</li>
+                        <li><strong>施工実績：</strong> 1000件以上</li>
+                        <li><strong>お客様満足度：</strong> 98%</li>
+                        <li><strong>保証期間：</strong> 10年</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 40px; border-radius: 10px; margin-top: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">📍 アクセス・お問い合わせ</h3>
+                
+                <div class="info-list" style="border: none;">
+                    <li style="border: none;"><strong>住所：</strong> 東京都渋谷区道玄坂1-2-3 プレミアムビル5階</li>
+                    <li style="border: none;"><strong>電話：</strong> 03-XXXX-XXXX</li>
+                    <li style="border: none;"><strong>営業時間：</strong> 9:00～18:00 (日曜・祝日定休)</li>
+                    <li style="border: none;"><strong>メール：</strong> info@premium-reform.jp</li>
+                </div>
+
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.2345678901234!2d139.73!3d35.66!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188d2c3c3c3c3d%3A0x1234567890abcdef!2z5Luj5pil5pil6Kqe!5e0!3m2!1sja!2sjp!4v1234567890123" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <div class="btn-group" style="margin-top: 40px;">
+                <a href="tel:03-XXXX-XXXX" class="btn btn-primary">📞 お電話でのお問い合わせ</a>
+                <a href="mailto:info@premium-reform.jp" class="btn btn-secondary">✉️ メールでのお問い合わせ</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- フッター -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>プレミアムリフォーム</h4>
+                <p>あなたの理想の住まいを実現するパートナー</p>
+            </div>
+            
+            <div class="footer-section">
+                <div class="footer-links">
+                    <a href="#" onclick="showPage('home')">ホーム</a>
+                    <a href="#" onclick="showPage('service')">サービス</a>
+                    <a href="#" onclick="showPage('portfolio')">実績</a>
+                    <a href="#" onclick="showPage('voice')">お客様の声</a>
+                    <a href="#" onclick="showPage('company')">会社概要</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 プレミアムリフォーム株式会社. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // すべてのページを非表示
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // 選択されたページを表示
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+
+            // ナビゲーションリンクのアクティブ状態を更新
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // クリックされたリンクをアクティブに
+            event.target.classList.add('active');
+
+            // ページトップにスクロール
+            window.scrollTo(0, 0);
+
+            // URLを更新（オプション）
+            history.pushState(null, '', '#' + pageId);
+        }
+
+        // ページ読み込み時にURLのハッシュをチェック
+        window.addEventListener('load', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                showPage(hash);
+            }
+        });
+
+        // ハッシュ変更時の処理
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                showPage(hash);
+            }
+        });
+    </script>
+</body>
+</html>
+
